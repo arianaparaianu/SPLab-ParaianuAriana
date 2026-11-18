@@ -1,7 +1,9 @@
+
 package org.example.designpatternslab.controllers;
 
 import org.example.designpatternslab.Book;
 import org.example.designpatternslab.commands.*;
+import org.example.designpatternslab.observer.AllBooksSubject;
 import org.example.designpatternslab.persistence.BooksRepositoryAdapter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,9 +22,12 @@ public class BooksController {
     public BooksController(
             BooksRepositoryAdapter booksRepositoryAdapter,
             SynchronousCommandExecutor synchronousCommandExecutor,
-            AsynchronousCommandExecutor asynchronousCommandExecutor) {
+            AsynchronousCommandExecutor asynchronousCommandExecutor,
+            AllBooksSubject allBooksSubject) {
 
-        this.commandContext = new CommandContext(booksRepositoryAdapter);
+        this.commandContext =
+                new CommandContext(booksRepositoryAdapter, allBooksSubject);
+
         this.synchronousCommandExecutor = synchronousCommandExecutor;
         this.asynchronousCommandExecutor = asynchronousCommandExecutor;
     }

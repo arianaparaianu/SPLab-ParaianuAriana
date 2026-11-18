@@ -1,3 +1,4 @@
+
 package org.example.designpatternslab.commands;
 
 import org.example.designpatternslab.Book;
@@ -17,6 +18,8 @@ public class CreateBookCommand implements Command<Book> {
         Book book = new Book(title);
 
         book = context.getBooksRepository().save(book);
+
+        context.getAllBooksSubject().add(book);
 
         return book;
     }
