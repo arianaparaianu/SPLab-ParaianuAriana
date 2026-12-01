@@ -1,0 +1,104 @@
+Car Maintenance Manager
+
+1. Descrierea proiectului
+
+Car Maintenance Manager este o aplicație web destinată gestionării automobilelor personale, monitorizării întreținerii acestora și evidenței cheltuielilor asociate.
+
+Scopul aplicației este de a oferi utilizatorului un sistem centralizat pentru organizarea informațiilor despre automobile, urmărirea reviziilor și reparațiilor, monitorizarea consumului de combustibil și planificarea operațiunilor viitoare de întreținere.
+
+2. Funcționalități principale
+
+- Adăugarea, editarea și ștergerea automobilelor din garajul virtual.
+- Gestionarea specificațiilor tehnice și a fotografiilor automobilelor.
+- Evidența reviziilor periodice și a reparațiilor efectuate.
+- Gestionarea pieselor înlocuite și a service-urilor auto utilizate.
+- Monitorizarea kilometrajului și păstrarea istoricului acestuia.
+- Înregistrarea alimentărilor și calcularea consumului mediu de combustibil.
+- Evidența cheltuielilor și calcularea costurilor de întreținere.
+- Calcularea costului total per kilometru.
+- Gestionarea anvelopelor de vară și de iarnă.
+- Monitorizarea termenelor de expirare pentru RCA, ITP și rovinietă.
+- Atașarea facturilor și a documentelor relevante.
+- Calendar pentru planificarea operațiunilor de întreținere.
+- Notificări în aplicație pentru termenele apropiate sau depășite.
+- Calcularea unui indicator privind respectarea termenelor de întreținere.
+- Estimarea cheltuielilor viitoare pe baza istoricului disponibil.
+- Compararea automobilelor în funcție de consum, cheltuieli și întreținere.
+- Dashboard cu statistici și reprezentări grafice.
+- Căutarea, filtrarea și sortarea informațiilor.
+- Generarea rapoartelor în format PDF.
+- Exportarea datelor în format CSV.
+- Crearea și restaurarea copiilor de siguranță în format JSON.
+
+3. Structura arborescentă
+
+Informațiile vor fi organizate într-o structură ierarhică:
+
+Garaj virtual
+- Automobil
+  - Întreținere
+    - Revizii
+    - Operațiuni de întreținere
+  - Reparații
+    - Intervenții
+    - Piese înlocuite
+  - Combustibil
+    - Alimentări
+  - Kilometraj
+    - Înregistrări
+  - Anvelope
+    - Seturi de anvelope
+  - Documente
+    - RCA
+    - ITP
+    - Rovinietă
+    - Facturi
+  - Alte cheltuieli
+
+Aplicația va permite efectuarea următoarelor operațiuni asupra structurii arborescente:
+
+- Add: adăugarea elementelor în structură.
+- View: vizualizarea și navigarea prin elementele structurii.
+- Summary: generarea statisticilor și a informațiilor centralizate.
+
+4. Șabloane de proiectare
+
+În cadrul proiectului se urmărește utilizarea unor șabloane de proiectare precum:
+
+- Composite Pattern – pentru organizarea și gestionarea structurii arborescente.
+- Visitor Pattern – pentru parcurgerea structurii și calcularea statisticilor.
+- Strategy Pattern – pentru implementarea diferitelor metode de calcul și estimare.
+- Factory Pattern – pentru crearea diferitelor tipuri de elemente gestionate de aplicație.
+
+5. Tehnologii utilizate
+
+- Java
+- Spring Boot
+- Maven
+- Spring Data JPA
+- H2 Database
+- RESTful API
+- HTML
+- CSS
+- JavaScript
+- Chart.js
+- Git și GitHub
+- IntelliJ IDEA
+
+6. Arhitectura aplicației
+
+Aplicația va utiliza o arhitectură pe straturi, separând interfața web, controllerele REST, logica de business, accesul la date și entitățile bazei de date.
+
+Datele vor fi stocate persistent într-o bază de date locală H2.
+
+Interfața web va comunica cu backend-ul prin intermediul unui RESTful API.
+
+7. Interfața utilizatorului
+
+Aplicația va beneficia de o interfață web modernă, intuitivă și responsive, care va permite navigarea între automobile, gestionarea informațiilor și vizualizarea statisticilor.
+
+Aplicația este destinată utilizării personale și va funcționa local, fără a necesita autentificare sau servicii externe obligatorii.
+
+8. Obiectivul final
+
+Realizarea unei aplicații funcționale, modulare și extensibile, care să demonstreze utilizarea practică a șabloanelor de proiectare, a principiilor programării orientate pe obiecte, a serviciilor REST și a persistenței datelor, oferind totodată o soluție utilă pentru gestionarea întreținerii automobilelor.
