@@ -5,6 +5,7 @@ import com.carmaintenance.manager.model.Car;
 import com.carmaintenance.manager.repository.CarRepository;
 import com.carmaintenance.manager.repository.MaintenanceRecordRepository;
 import com.carmaintenance.manager.repository.FuelRecordRepository;
+import com.carmaintenance.manager.repository.ReminderRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,15 +20,18 @@ public class CarService {
     private final CarRepository carRepository;
     private final MaintenanceRecordRepository maintenanceRecordRepository;
     private final FuelRecordRepository fuelRecordRepository;
+    private final ReminderRepository reminderRepository;
 
     public CarService(
             CarRepository carRepository,
             MaintenanceRecordRepository maintenanceRecordRepository,
-            FuelRecordRepository fuelRecordRepository) {
+            FuelRecordRepository fuelRecordRepository,
+            ReminderRepository reminderRepository) {
 
         this.carRepository = carRepository;
         this.maintenanceRecordRepository = maintenanceRecordRepository;
         this.fuelRecordRepository = fuelRecordRepository;
+        this.reminderRepository = reminderRepository;
     }
 
     public List<Car> getAllCars() {
@@ -103,6 +107,8 @@ public class CarService {
         maintenanceRecordRepository.deleteByCarId(id);
 
         fuelRecordRepository.deleteByCarId(id);
+
+        reminderRepository.deleteByCarId(id);
 
         carRepository.delete(car);
     }
