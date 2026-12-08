@@ -3,8 +3,10 @@ package com.carmaintenance.manager.service;
 
 import com.carmaintenance.manager.model.Car;
 import com.carmaintenance.manager.repository.CarRepository;
-import org.springframework.stereotype.Service;
+import com.carmaintenance.manager.repository.MaintenanceRecordRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -14,9 +16,14 @@ import java.util.Locale;
 public class CarService {
 
     private final CarRepository carRepository;
+    private final MaintenanceRecordRepository maintenanceRecordRepository;
 
-    public CarService(CarRepository carRepository) {
+    public CarService(
+            CarRepository carRepository,
+            MaintenanceRecordRepository maintenanceRecordRepository) {
+
         this.carRepository = carRepository;
+        this.maintenanceRecordRepository = maintenanceRecordRepository;
     }
 
     public List<Car> getAllCars() {
@@ -32,12 +39,14 @@ public class CarService {
     }
 
     public Car addCar(Car car) {
+
         String registrationNumber = car.getRegistrationNumber()
                 .trim()
                 .toUpperCase(Locale.ROOT);
 
         if (carRepository.existsByRegistrationNumberIgnoreCase(
                 registrationNumber)) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Registration number already exists"
@@ -51,6 +60,7 @@ public class CarService {
     }
 
     public Car updateCar(Long id, Car updatedCar) {
+
         Car existingCar = getCarById(id);
 
         String registrationNumber = updatedCar.getRegistrationNumber()
@@ -70,7 +80,8 @@ public class CarService {
 
         existingCar.setBrand(updatedCar.getBrand());
         existingCar.setModel(updatedCar.getModel());
-        existingCar.setManufacturingYear(updatedCar.getManufacturingYear());
+        existingCar.setManufacturingYear(
+                updatedCar.getManufacturingYear());
         existingCar.setRegistrationNumber(registrationNumber);
         existingCar.setFuelType(updatedCar.getFuelType());
         existingCar.setMileage(updatedCar.getMileage());
@@ -80,8 +91,13 @@ public class CarService {
         return carRepository.save(existingCar);
     }
 
+    @Transactional
     public void deleteCar(Long id) {
+
         Car car = getCarById(id);
+
+        maintenanceRecordRepository.deleteByCarId(id);
+
         carRepository.delete(car);
     }
 }
