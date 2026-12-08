@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Maintenance Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🚘</div>
+            <div>
+                <h2>CarManager</h2>
+                <span>Maintenance Manager</span>
+            </div>
+        </div>
+
+        <div class="navigation-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="cars">
+                <span class="nav-icon">🚘</span>
+                My Cars
+            </button>
+
+            <button class="nav-link" data-page="maintenance">
+                <span class="nav-icon">🔧</span>
+                Maintenance
+            </button>
+
+            <button class="nav-link" data-page="fuel">
+                <span class="nav-icon">⛽</span>
+                Fuel Records
+            </button>
+
+            <button class="nav-link" data-page="reminders">
+                <span class="nav-icon">🔔</span>
+                Reminders
+            </button>
+
+            <button class="nav-link" data-page="tree">
+                <span class="nav-icon">🌳</span>
+                Car Tree
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+
+            <p>Car Maintenance Manager</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menu-toggle"
+                        class="icon-button mobile-menu"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">
+                        Overview of your vehicles and expenses
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="current-date"></span>
+
+                <button class="icon-button"
+                        id="refresh-button"
+                        title="Refresh data"
+                        aria-label="Refresh data">
+                    ↻
+                </button>
+
+                <div class="avatar">A</div>
+
+            </div>
+
+        </header>
+
+        <section id="page-dashboard" class="page active">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="eyebrow">YOUR GARAGE</span>
+
+                    <h2>Keep your cars in top shape.</h2>
+
+                    <p>
+                        Manage maintenance, monitor expenses
+                        and never miss an important reminder.
+                    </p>
+
+                    <button class="btn btn-primary"
+                            data-action="add-car">
+                        + Add Vehicle
+                    </button>
+                </div>
+
+                <div class="banner-decoration">🚘</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">🚘</div>
+                    <span class="stat-label">Total Vehicles</span>
+                    <h2 id="stat-cars">—</h2>
+                    <small>Vehicles in your garage</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">💳</div>
+                    <span class="stat-label">Total Expenses</span>
+                    <h2 id="stat-expenses">—</h2>
+                    <small>Maintenance and fuel costs</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">⛽</div>
+                    <span class="stat-label">Average Consumption</span>
+                    <h2 id="stat-consumption">—</h2>
+                    <small>Liters per 100 kilometers</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">🔔</div>
+                    <span class="stat-label">Active Reminders</span>
+                    <h2 id="stat-reminders">—</h2>
+                    <small id="stat-reminder-details">
+                        Upcoming deadlines
+                    </small>
+                </article>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Monthly Expenses</h3>
+                            <p>Spending over the last six months</p>
+                        </div>
+
+                        <span class="panel-tag">6 months</span>
+                    </div>
+
+                    <div id="monthly-chart"
+                         class="monthly-chart">
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Expenses Breakdown</h3>
+                            <p>Spending by category</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-container">
+
+                        <div id="expense-donut"
+                             class="expense-donut">
+
+                            <div class="donut-center">
+                                <small>Total</small>
+                                <strong id="donut-total">—</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="expense-legend"
+                         class="expense-legend">
+                    </div>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>My Vehicles</h3>
+                        <p>Overview of your registered vehicles</p>
+                    </div>
+
+                    <button class="btn btn-secondary"
+                            data-go="cars">
+                        View all →
+                    </button>
+                </div>
+
+                <div id="dashboard-vehicles"
+                     class="dashboard-vehicles">
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Upcoming Reminders</h3>
+                        <p>Important dates and maintenance deadlines</p>
+                    </div>
+
+                    <button class="btn btn-secondary"
+                            data-go="reminders">
+                        View all →
+                    </button>
+                </div>
+
+                <div id="dashboard-reminders"></div>
+
+            </article>
+
+        </section>
+
+        <section id="page-cars" class="page">
+
+            <div class="section-toolbar">
+
+                <div>
+                    <h2>My Garage</h2>
+                    <p>Manage your registered vehicles.</p>
+                </div>
+
+                <button class="btn btn-primary"
+                        data-action="add-car">
+                    + Add Vehicle
+                </button>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <input type="search"
+                       id="car-search"
+                       class="search-input"
+                       placeholder="Search vehicles..."
+                       aria-label="Search vehicles">
+
+            </div>
+
+            <div id="cars-grid" class="cars-grid"></div>
+
+        </section>
+
+        <section id="page-maintenance" class="page">
+
+            <div class="section-toolbar">
+
+                <div>
+                    <h2>Maintenance &amp; Repairs</h2>
+                    <p>Track service history and repair expenses.</p>
+                </div>
+
+                <button class="btn btn-primary"
+                        data-action="add-maintenance">
+                    + Add Record
+                </button>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <select id="maintenance-car-filter"
+                        aria-label="Filter maintenance by vehicle">
+                    <option value="">All Vehicles</option>
+                </select>
+
+                <select id="maintenance-type-filter"
+                        aria-label="Filter maintenance by type">
+                    <option value="">All Types</option>
+                    <option value="SERVICE">Service</option>
+                    <option value="REPAIR">Repair</option>
+                </select>
+
+            </div>
+
+            <article class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Vehicle</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Mileage</th>
+                            <th>Workshop</th>
+                            <th>Cost</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="maintenance-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="page-fuel" class="page">
+
+            <div class="section-toolbar">
+
+                <div>
+                    <h2>Fuel Records</h2>
+                    <p>Monitor fuel expenses and consumption.</p>
+                </div>
+
+                <button class="btn btn-primary"
+                        data-action="add-fuel">
+                    + Add Refueling
+                </button>
+
+            </div>
+
+            <div class="stats-grid fuel-stats">
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Fuel Cost</span>
+                    <h2 id="fuel-total-cost">—</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Liters</span>
+                    <h2 id="fuel-total-liters">—</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Average Consumption</span>
+                    <h2 id="fuel-average-consumption">—</h2>
+                </article>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <select id="fuel-car-filter"
+                        aria-label="Filter fuel records by vehicle">
+                    <option value="">All Vehicles</option>
+                </select>
+
+            </div>
+
+            <article class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Vehicle</th>
+                            <th>Date</th>
+                            <th>Liters</th>
+                            <th>Price / L</th>
+                            <th>Total Cost</th>
+                            <th>Mileage</th>
+                            <th>Full Tank</th>
+                            <th>Gas Station</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="fuel-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="page-reminders" class="page">
+
+            <div class="section-toolbar">
+
+                <div>
+                    <h2>Reminders</h2>
+                    <p>Stay ahead of important vehicle deadlines.</p>
+                </div>
+
+                <button class="btn btn-primary"
+                        data-action="add-reminder">
+                    + Add Reminder
+                </button>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <select id="reminder-car-filter"
+                        aria-label="Filter reminders by vehicle">
+                    <option value="">All Vehicles</option>
+                </select>
+
+                <select id="reminder-status-filter"
+                        aria-label="Filter reminders by status">
+
+                    <option value="">All Statuses</option>
+                    <option value="UPCOMING">Upcoming</option>
+                    <option value="DUE_SOON">Due Soon</option>
+                    <option value="OVERDUE">Overdue</option>
+                    <option value="COMPLETED">Completed</option>
+
+                </select>
+
+            </div>
+
+            <div id="reminders-grid"
+                 class="reminders-grid">
+            </div>
+
+        </section>
+
+        <section id="page-tree" class="page">
+
+            <div class="section-toolbar">
+
+                <div>
+                    <h2>Car Maintenance Tree</h2>
+
+                    <p>
+                        Explore the hierarchical structure
+                        of your vehicles and records.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="tree-info">
+
+                <div class="tree-info-icon">🌳</div>
+
+                <div>
+                    <h3>Composite Design Pattern</h3>
+
+                    <p>
+                        Vehicles, categories and individual records
+                        are organized into a recursive tree structure.
+                        Costs and record counts are calculated
+                        automatically at every level.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="stats-grid tree-stats">
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Tree Cost</span>
+                    <h2 id="tree-total-cost">—</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Records</span>
+                    <h2 id="tree-record-count">—</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Direct Child Nodes</span>
+                    <h2 id="tree-children-count">—</h2>
+                </article>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <select id="tree-car-filter"
+                        aria-label="Select vehicle tree">
+                    <option value="">All Vehicles</option>
+                </select>
+
+                <button class="btn btn-secondary"
+                        id="expand-tree">
+                    Expand All
+                </button>
+
+                <button class="btn btn-secondary"
+                        id="collapse-tree">
+                    Collapse All
+                </button>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Hierarchical View</h3>
+                        <p>Click a node to expand or collapse it.</p>
+                    </div>
+                </div>
+
+                <div id="tree-container"
+                     class="tree-container">
+                </div>
+
+            </article>
+
+        </section>
+
+        <footer class="main-footer">
+            Car Maintenance Manager · Spring Boot · H2 Database
+        </footer>
+
+    </main>
+
+</div>
+
+<dialog id="form-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modal-title">Add Record</h2>
+
+            <button class="icon-button"
+                    id="modal-close"
+                    type="button"
+                    aria-label="Close dialog">
+                ✕
+            </button>
+
+        </div>
+
+        <form id="entity-form">
+
+            <div id="modal-fields"
+                 class="form-grid">
+            </div>
+
+            <div id="form-error"
+                 class="form-error"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="modal-cancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="modal-submit">
+                    Save
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<div id="toast-container"
+     class="toast-container"
+     aria-live="polite">
+</div>
+
+</body>
+</html>
